@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>كانول — الصفحة الرئيسية</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2X0xg8bYb1F2q6p4w2K0f3xkG1p2VYh3f5e3rDw=" crossorigin=""/>
+
+  <style>
+    :root{
+      --bg:#F3E6E2;        /* بيج فاتح */
+      --card:#E6C9C0;      /* بيج متوسط */
+      --accent:#C19A91;    /* بودرة */
+      --dark:#3A2B28;      /* نص داكن */
+      --brown:#5B3A36;     /* بني غامق */
+      --radius:12px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Cairo', Cairo, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    header{
+      background:linear-gradient(90deg, rgba(91,58,54,0.05), rgba(197,160,152,0.03));
+      padding:18px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid rgba(59,42,38,0.06);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .container{max-width:var(--container);margin:0 auto;padding:0 16px;}
+    .logo{
+      display:flex;gap:12px;align-items:center;
+    }
+    .logo .mark{
+      width:68px;height:68px;border-radius:50%;
+      background:var(--card);display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:var(--brown);font-size:18px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.06);
+    }
+    .logo h1{margin:0;font-size:20px;color:var(--dark)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{
+      text-decoration:none;color:var(--dark);padding:8px 12px;border-radius:8px;font-weight:600;
+    }
+    nav a.cta{background:var(--brown);color:white}
+
+    /* Hero */
+    .hero{
+      display:flex;gap:24px;align-items:center;justify-content:space-between;
+      padding:34px 0;
+    }
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 12px 0;font-size:32px;color:var(--brown)}
+    .hero p{margin:0 0 18px;color:rgba(58,43,40,0.85);max-width:60ch}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn.primary{background:var(--brown);color:#fff}
+    .btn.ghost{background:transparent;border:2px solid var(--brown);color:var(--brown)}
+
+    /* grid of photos */
+    .gallery{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0;
+    }
+    .gallery img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+
+    /* two-column about/menu */
+    .cols{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-bottom:26px}
+    .card{background:white;border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+
+    /* map & contact */
+    #map{width:100%;height:320px;border-radius:10px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:15px}
+    button.send{background:var(--accent);border:none;padding:12px;border-radius:10px;font-weight:700}
+
+    footer{padding:22px 0;text-align:center;color:rgba(58,43,40,0.7)}
+    .socials{display:flex;gap:10px;justify-content:center;margin-top:10px}
+    .socials a{display:inline-block;padding:8px 10px;border-radius:8px;background:var(--card);text-decoration:none;color:var(--brown);font-weight:700}
+    
+    /* responsive */
+    @media (max-width:900px){
+      .cols{grid-template-columns:1fr}
+      .gallery img{height:160px}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div class="logo">
+        <!-- replace with image logo if available -->
+        <div class="mark" id="logoMark">كانول</div>
+        <div>
+          <h1>كانول</h1>
+          <div style="font-size:12px;color:rgba(58,43,40,0.6)">نكهة إيطالية بلمسة محلية</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">المنيو</a>
+        <a href="#locations">الفروع</a>
+        <a href="#contact" class="cta">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="left">
+        <h2>أهلاً بـكم في كانول — طعم يذكر</h2>
+        <p>تصنع كانول بأيدي خبيرة وبمكونات مُختارة بعناية. اكتشف المنيو واطلب من أقرب فرع أو تواصل معنا لحجز طلباتك الخاصة.</p>
+        <div style="display:flex;gap:12px">
+          <a href="#menu" class="btn primary">شاهد المنيو</a>
+          <a href="#contact" class="btn ghost">تواصل معنا</a>
+        </div>
+      </div>
+
+      <div style="flex:0 0 420px">
+        <div class="card" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc" alt="product" style="width:100%;border-radius:10px;height:240px;object-fit:cover">
+          <div style="margin-top:12px;font-weight:700;color:var(--brown)">كانول الكلاسيكي</div>
+          <div style="color:rgba(58,43,40,0.7);margin-top:8px">قشور مقرمشة + حشوة كريمية مميزة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section>
+      <div class="gallery" aria-hidden="true">
+        <img src="/mnt/data/222D7FBC-6B5A-4D96-BFAA-CB43B33A58E4.jpeg" alt="img1" onerror="this.src='https://images.unsplash.com/photo-1604908554077-1b2b7b7a3d4a?q=80&w=1200&auto=format&fit=crop'">
+        <img src="/mnt/data/89BA5C86-33AD-467D-8593-D8F3443D6341.jpeg" alt="img2" onerror="this.src='https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop'">
+        <img src="https://images.unsplash.com/photo-1615484479985-6b1b64d3b2a9?q=80&w=1200&auto=format&fit=crop" alt="img3">
+      </div>
+    </section>
+
+    <!-- Columns: Menu + Map/Contact -->
+    <section class="cols">
+      <!-- Left: Menu -->
+      <div>
+        <div class="card" id="menu">
+          <h3 style="margin-top:0;color:var(--brown)">المنيو</h3>
+          <p style="color:rgba(58,43,40,0.75)">منتجات مميزة مع عرض سريع للأسعار.</p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <!-- Product item -->
+            <div style="background:var(--bg);padding:12px;border-radius:10px">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <div style="margin-top:8px;font-weight:700">كانول كريمي</div>
+              <div style="color:rgba(58,43,40,0.6)">12 ر.س</div>
+            </div>
+
+            <div style="background:var(--bg);padding:12px;border-radius:10px">
+              <img src="https://images.unsplash.com/photo-1604908554077-1b2b7b7a3d4a?q=80&w=800&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <div style="margin-top:8px;font-weight:700">كانول رفيق</div>
+              <div style="color:rgba(58,43,40,0.6)">15 ر.س</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locations -->
+        <div class="card" id="locations" style="margin-top:16px">
+          <h3 style="margin-top:0;color:var(--brown)">فروعنا</h3>
+          <p style="color:rgba(58,43,40,0.7)">نحن في عدة مدن — اضغط على الدبوس لفتح الموقع في خرائط.</p>
+          <div id="map" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Card -->
+      <aside>
+        <div class="card" id="contact">
+          <h3 style="margin-top:0;color:var(--brown)">تواصل معنا</h3>
+          <p style="color:rgba(58,43,40,0.7)">أرسل لنا رسالة وسنرد عليك خلال أقرب وقت.</p>
+
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="الاسم" required>
+            <input type="tel" name="phone" placeholder="رقم الجوال" required>
+            <input type="email" name="email" placeholder="البريد" required>
+            <textarea name="message" placeholder="رسالتك..." rows="5" required></textarea>
+
+            <button type="submit" class="send">إرسال الرسالة</button>
+          </form>
+
+          <div style="margin-top:12px;font-size:14px;color:rgba(58,43,40,0.7)">
+            رابط الطلبات: <br>
+            <a href="https://linktr.ee/cannol" target="_blank" rel="noopener" style="color:var(--brown);font-weight:700">صفحتنا على لينك تري</a>
+          </div>
+
+          <div class="socials" style="margin-top:10px">
+            <!-- Using your linktree as single link (replace if you want separate icons) -->
+            <a href="https://linktr.ee/cannol" target="_blank">مواقعنا</a>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+        <div class="card" style="text-align:center">
+          <div style="font-weight:700">ساعات العمل</div>
+          <div style="color:rgba(58,43,40,0.7);margin-top:8px">الأحد - الخميس: 9ص - 12ص <br> الجمعة والسبت: 12م - 12ص</div>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © تم الإنشاء لكانول — كل الحقوق محفوظة
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-o9N1j7kGf2yF0b1zG3Wjz2qv3w9Z7Gm0kqf2q6bG4hA=" crossorigin=""></script>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+  <script>
+    // ------------ MAP (Leaflet) --------------
+    const map = L.map('map', { scrollWheelZoom: false }).setView([24.7136,46.6753], 5); // Saudi center
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Sample branch coordinates (replace with exact coords if available)
+    const branches = [
+      { name: 'الرياض', coords: [24.7136,46.6753] },
+      { name: 'الدمام', coords: [26.3927,49.9777] },
+      { name: 'بريدة', coords: [26.3461,43.9819] },
+      { name: 'حائل', coords: [27.5117,41.7208] },
+      { name: 'الأحساء', coords: [25.3833,49.5833] }
+    ];
+
+    branches.forEach(b=>{
+      const m = L.marker(b.coords).addTo(map).bindPopup(`<strong>${b.name}</strong><br><a href="https://www.google.com/maps/search/?api=1&query=${b.coords[0]},${b.coords[1]}" target="_blank">افتح في الخرائط</a>`);
+    });
+
+    // ------------ EmailJS (contact form) --------------
+    // 1) سجل في https://www.emailjs.com  (مجاناً) ثم ضع userID و serviceID و templateID أدناه
+    (function(){
+      // initialize EmailJS - ضع ال USER ID هنا
+      // emailjs.init('YOUR_EMAILJS_USER_ID');
+      if(window.emailjs && !window.emailjs.__init_called){
+        // emailjs.init('YOUR_EMAILJS_USER_ID');
+      }
+    })();
+
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      // بيانات الرسالة
+      const formData = new FormData(contactForm);
+      const payload = {
+        name: formData.get('name'),
+        phone: formData.get('phone'),
+        email: formData.get('email'),
+        message: formData.get('message')
+      };
+
+      // ---------------------
+      // طريقة إرسال عبر EmailJS (مثال) - استبدل القيم في الأسفل:
+      const SERVICE_ID = 'YOUR_SERVICE_ID';
+      const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+      const USER_ID = 'YOUR_EMAILJS_USER_ID';
+
+      if(typeof emailjs !== 'undefined' && SERVICE_ID !== 'YOUR_SERVICE_ID'){
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, payload, USER_ID)
+          .then(function(){
+            alert('تم إرسال الرسالة بنجاح. سنتواصل معك قريبًا.');
+            contactForm.reset();
+          }, function(err){
+            console.error('فشل الإرسال:', err);
+            alert('حصل خطأ أثناء الإرسال، يمكنك التواصل عبر رقم الجوال مباشرة.');
+          });
+      } else {
+        // fallback — إرسال عبر mailto (بدون سيرفر)
+        const subject = encodeURIComponent('رسالة من موقع كانول — ' + payload.name);
+        const body = encodeURIComponent(`الاسم: ${payload.name}\nالجوال: ${payload.phone}\nالبريد: ${payload.email}\n\nالرسالة:\n${payload.message}`);
+        window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+      }
+    });
+
+    // ------------ Google Analytics placeholder --------------
+    // ضع هنا معرف القياس الخاص بك (G-XXXXXX)
+    // مثال:
+    // window.dataLayer = window.dataLayer || [];
+    // function gtag(){dataLayer.push(arguments);}
+    // gtag('js', new Date());
+    // gtag('config', 'G-XXXXXXX');
+  </script>
+</body>
+</html>
